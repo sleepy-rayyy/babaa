@@ -218,6 +218,8 @@
       gap: 9px;
       transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
       text-decoration: none;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
     }
 
     .btn-primary {
@@ -485,6 +487,55 @@
       align-items: center;
       gap: 10px;
       transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .daisy-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--soft-shadow);
+    }
+
+    .daisy-card.bloomed {
+      background: #FFFDF2;
+      border-color: var(--daisy-yellow);
+      box-shadow: 0 8px 22px rgba(255, 216, 77, 0.25);
+    }
+
+    .daisy-garden.all-bloomed .daisy-card {
+      animation: daisyCelebrate 1.6s ease-in-out infinite alternate;
+      border-color: #E9C46A;
+      background: linear-gradient(180deg, #FFFFFF 0%, #FFF8D6 100%);
+      box-shadow: 0 10px 26px rgba(255, 216, 77, 0.42);
+    }
+
+    .daisy-garden.all-bloomed .daisy-card:nth-child(2n) {
+      animation-delay: 0.25s;
+    }
+
+    .daisy-garden.all-bloomed .daisy-card:nth-child(3n) {
+      animation-delay: 0.5s;
+    }
+
+    .daisy-garden.all-bloomed .daisy-btn-svg {
+      animation: daisySpinBloom 6s linear infinite;
+    }
+
+    .discovery-counter.complete {
+      background: linear-gradient(135deg, #FFF7CC 0%, #FFE89A 100%);
+      border-color: #E2BA53;
+      color: var(--dark-text);
+      box-shadow: 0 6px 18px rgba(255, 216, 77, 0.35);
+    }
+
+    @keyframes daisyCelebrate {
+      0% { transform: translateY(0) scale(1); }
+      100% { transform: translateY(-6px) scale(1.03); }
+    }
+
+    @keyframes daisySpinBloom {
+      from { transform: rotate(0deg) scale(1.08); }
+      to { transform: rotate(360deg) scale(1.08); }
     }
 
     .daisy-card:hover {
@@ -927,15 +978,138 @@
        12. RESPONSIVE & ACCESSIBILITY
        ========================================================================== */
     @media (max-width: 600px) {
+      main {
+        padding: 52px 14px 68px;
+        align-items: flex-start;
+      }
+      .welcome-card {
+        padding: 38px 20px 34px;
+      }
+      .corner-daisy {
+        width: 42px;
+        height: 42px;
+      }
+      .corner-daisy.tl { top: 10px; left: 10px; }
+      .corner-daisy.tr { top: 10px; right: 10px; }
+      .corner-daisy.bl { bottom: 10px; left: 10px; }
+      .corner-daisy.br { bottom: 10px; right: 10px; }
+      .gift-stage {
+        width: 146px;
+        height: 146px;
+        margin: 18px auto 18px;
+      }
+      .gift-svg {
+        width: 136px;
+        height: 136px;
+      }
       .letter-stationery {
-        padding: 32px 20px 28px;
+        padding: 30px 18px 26px;
+        min-height: 380px;
+      }
+      .letter-stationery .corner-daisy {
+        width: 38px !important;
+        height: 38px !important;
+      }
+      .handwritten {
+        font-size: 1.28rem;
+        line-height: 1.56;
+      }
+      .letter-controls {
+        justify-content: center;
+      }
+      .letter-controls .btn-secondary {
+        flex: 1 1 130px;
+        padding: 12px 14px;
+        font-size: 0.88rem;
+      }
+      .page-indicator {
+        width: 100%;
+        text-align: center;
+        order: -1;
+        margin-bottom: 4px;
+      }
+      .daisy-garden {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
+      .daisy-card {
+        padding: 14px 10px;
+      }
+      .daisy-btn-svg {
+        width: 54px;
+        height: 54px;
+      }
+      .note-reveal-box {
+        padding: 18px 16px;
+        min-height: 84px;
+      }
+      .christmas-wish-card {
+        padding: 22px 18px;
+      }
+      .envelope-scene {
+        min-height: 230px;
+        margin: 24px auto 22px;
+      }
+      .envelope-body {
+        height: 215px;
+      }
+      .envelope-flap {
+        height: 110px;
+      }
+      .proposal-card {
+        padding: 26px 18px;
+      }
+      .proposal-actions {
+        flex-direction: column;
+      }
+      .btn-yes,
+      .btn-no {
+        width: 100%;
+        padding: 14px 20px;
+      }
+      .certificate-wrapper {
+        padding: 10px;
       }
       .certificate-inner {
-        padding: 26px 18px;
+        padding: 24px 16px;
+      }
+      .cert-parties {
+        grid-template-columns: 1fr;
+        gap: 10px;
       }
       .cert-signatures {
         grid-template-columns: 1fr;
         gap: 20px;
+      }
+      .export-actions {
+        flex-direction: column;
+      }
+      .export-actions .btn-primary,
+      .export-actions .btn-secondary {
+        width: 100%;
+      }
+      .respectful-card,
+      .serene-closing {
+        padding: 32px 20px;
+      }
+      .btn-primary,
+      .btn-secondary {
+        min-height: 46px;
+        padding: 12px 20px;
+        font-size: 0.92rem;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .welcome-title {
+        font-size: 1.55rem;
+      }
+      .handwritten {
+        font-size: 1.2rem;
+      }
+      .daisy-btn-svg {
+        width: 48px;
+        height: 48px;
       }
     }
 
@@ -1611,14 +1785,54 @@
         }
       }
 
-      function drawHeart(x, y, size, color) {
+      /**
+       * Spawns a gentle shower of full blooming daisy flowers and golden petals
+       * when all 8 daisies in Section 3 have been discovered.
+       */
+      function triggerDaisyBloomBurst() {
+        if (prefersReduced) return;
+        const flowerCount = window.innerWidth < 600 ? 28 : 42;
+        for (let i = 0; i < flowerCount; i++) {
+          const isFullDaisy = i % 3 !== 0;
+          celebrationParticles.push({
+            x: Math.random() * width,
+            y: -30 - Math.random() * 280,
+            vy: 1.1 + Math.random() * 1.5,
+            vx: (Math.random() - 0.5) * 1.1,
+            size: isFullDaisy ? 13 + Math.random() * 10 : 6 + Math.random() * 5,
+            angle: Math.random() * Math.PI * 2,
+            spin: (Math.random() - 0.5) * 0.045,
+            color: "#FFD84D",
+            kind: isFullDaisy ? "daisy" : "petal",
+            life: 1
+          });
+        }
+      }
+
+      function drawDaisyFlower(x, y, size, angle) {
         ctx.save();
         ctx.translate(x, y);
-        ctx.fillStyle = color;
+        ctx.rotate(angle);
+        const petals = 10;
+        ctx.fillStyle = "#FFFFFF";
+        ctx.strokeStyle = "rgba(233, 196, 106, 0.65)";
+        ctx.lineWidth = 0.9;
+        for (let i = 0; i < petals; i++) {
+          ctx.save();
+          ctx.rotate((i * Math.PI * 2) / petals);
+          ctx.beginPath();
+          ctx.ellipse(0, -size * 0.58, size * 0.2, size * 0.42, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+          ctx.restore();
+        }
+        ctx.fillStyle = "#FFD84D";
         ctx.beginPath();
-        ctx.moveTo(0, size * 0.3);
-        ctx.bezierCurveTo(-size, -size * 0.5, -size * 0.5, -size * 1.2, 0, -size * 0.4);
-        ctx.bezierCurveTo(size * 0.5, -size * 1.2, size, -size * 0.5, 0, size * 0.3);
+        ctx.arc(0, 0, size * 0.34, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#FFF3B8";
+        ctx.beginPath();
+        ctx.arc(-size * 0.08, -size * 0.08, size * 0.1, 0, Math.PI * 2);
         ctx.fill();
         ctx.restore();
       }
@@ -1678,6 +1892,8 @@
           ctx.globalAlpha = Math.max(0, c.life);
           if (c.kind === "heart") {
             drawHeart(c.x, c.y, c.size, c.color);
+          } else if (c.kind === "daisy") {
+            drawDaisyFlower(c.x, c.y, c.size, c.angle);
           } else if (c.kind === "petal") {
             ctx.translate(c.x, c.y);
             ctx.rotate(c.angle);
@@ -1710,7 +1926,7 @@
         animate();
       }
 
-      return { init, triggerCelebrationBurst, triggerGentlePetals };
+      return { init, triggerCelebrationBurst, triggerGentlePetals, triggerDaisyBloomBurst };
     })();
 
     /* ==========================================================================
@@ -1783,6 +1999,7 @@
       const gardenEl = document.getElementById("daisyGarden");
       const noteRevealText = document.getElementById("noteRevealText");
       const discoveryCounter = document.getElementById("discoveryCounter");
+      let allDaisiesCelebrated = false;
 
       DAISY_NOTES.forEach((note, idx) => {
         const card = document.createElement("button");
@@ -1801,7 +2018,19 @@
             noteRevealText.textContent = `"${note}"`;
             noteRevealText.style.opacity = "1";
           }, 180);
-          discoveryCounter.innerHTML = `<i class="fa-solid fa-seedling"></i> ${discoveredDaisies.size} of ${DAISY_NOTES.length} petals discovered`;
+
+          if (discoveredDaisies.size === DAISY_NOTES.length) {
+            discoveryCounter.classList.add("complete");
+            discoveryCounter.innerHTML = `<i class="fa-solid fa-sparkles"></i> All ${DAISY_NOTES.length} daisies bloomed!`;
+            gardenEl.classList.add("all-bloomed");
+            if (!allDaisiesCelebrated) {
+              allDaisiesCelebrated = true;
+              AmbientCanvas.triggerDaisyBloomBurst();
+              showToast("All 8 daisies bloomed for you! 🌼");
+            }
+          } else {
+            discoveryCounter.innerHTML = `<i class="fa-solid fa-seedling"></i> ${discoveredDaisies.size} of ${DAISY_NOTES.length} petals discovered`;
+          }
         });
         gardenEl.appendChild(card);
       });
